@@ -1,0 +1,52 @@
+app:
+  name: movieku
+  env: development
+  
+http:
+  address: "localhost:8080"
+  read_header_timeout: 5s
+  read_timeout: 15s
+  write_timeout: 30s
+  idle_timeout: 60s
+  shutdown_timeout: 10s
+
+healthcheck:
+  timeout: 1s
+  drain_delay: 0s
+  
+identity:
+  public_url: "http://localhost:4433"
+  admin_url: "http://localhost:4434"
+  timeout: 5s
+
+access_token:
+  issuer: "http://localhost:4433/"
+  audience: "movieku"
+  keys_file: "../infrastructure/kratos/keys/verification.jwks.json"
+  keys_refresh_interval: 1m
+
+database:
+  read:
+    host: "localhost"
+    port: 5432
+    name: "movieku"
+    user: "postgres"
+    password: "postgres"
+    ssl_mode: "disable"
+    connect_timeout: 5s
+    max_connections: 10
+    min_connections: 0
+    max_connection_lifetime: 1h
+    max_connection_idle_time: 30m
+  write:
+    host: "localhost"
+    port: 5432
+    name: "movieku"
+    user: "postgres"
+    password: "postgres"
+    ssl_mode: "disable"
+    connect_timeout: 5s
+    max_connections: 10
+    min_connections: 0
+    max_connection_lifetime: 1h
+    max_connection_idle_time: 30m

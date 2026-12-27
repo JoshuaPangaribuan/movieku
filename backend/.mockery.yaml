@@ -1,0 +1,13 @@
+template: testify
+all: true
+recursive: true
+exclude-subpkg-regex:
+  - "internal/modules/[^/]+$"
+  - "internal/modules/[^/]+/(delivery|interactor|domain|repository|mocks)(/|$)"
+force-file-write: true
+dir: "{{.InterfaceDir}}/../mocks"
+pkgname: mocks
+structname: "{{.InterfaceName}}"
+filename: "{{.InterfaceName | snakecase}}.go"
+packages:
+  github.com/JoshuaPangaribuan/movieku/internal/modules:

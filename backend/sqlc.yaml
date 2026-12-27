@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: migrations/db
+    queries: migrations/queries
+    gen:
+      go:
+        package: sql
+        out: internal/pkg/sql
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true

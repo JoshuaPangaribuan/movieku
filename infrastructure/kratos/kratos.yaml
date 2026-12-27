@@ -1,0 +1,47 @@
+version: v26.2.0
+
+serve:
+  public:
+    base_url: http://localhost:4433/
+  admin:
+    base_url: http://localhost:4434/
+
+identity:
+  default_schema_id: user
+  schemas:
+    - id: user
+      url: file:///etc/config/kratos/identity.schema.json
+
+selfservice:
+  default_browser_return_url: http://localhost:8080/
+  methods:
+    password:
+      enabled: true
+      config:
+        min_password_length: 8
+        haveibeenpwned_enabled: true
+        ignore_network_errors: true
+    code:
+      enabled: false
+    link:
+      enabled: false
+
+session:
+  whoami:
+    tokenizer:
+      templates:
+        movieku:
+          jwks_url: file:///etc/config/kratos/keys/signing.jwks.json
+          claims_mapper_url: file:///etc/config/kratos/claims.jsonnet
+          ttl: 10m
+
+secrets:
+  cookie:
+    - local-development-cookie-secret
+  cipher:
+    - local-development-cipher-secr-32
+
+log:
+  level: info
+  format: json
+  leak_sensitive_values: false

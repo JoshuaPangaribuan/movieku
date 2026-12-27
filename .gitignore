@@ -1,0 +1,4 @@
+bin/
+infrastructure/kratos/keys/
+.env*
+!.env.example
